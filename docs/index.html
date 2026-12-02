@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rosehill Watch</title>
+<style>
+  :root{
+    --bg:#f6f5f2; --card:#fff; --ink:#1c1c1a; --muted:#6b6a66; --line:#e4e2dc;
+    --accent:#b4261a; --accent-soft:#fbe9e6; --ok:#1f6f43; --ok-soft:#e5f3ea; --warn:#8a5a00; --warn-soft:#fdf1d8;
+  }
+  @media (prefers-color-scheme: dark){
+    :root{ --bg:#141413; --card:#1e1e1c; --ink:#f1efe9; --muted:#a3a19b; --line:#33322f;
+      --accent:#ff7a68; --accent-soft:#3a1f1b; --ok:#7fd3a0; --ok-soft:#1a2e22; --warn:#f3c26b; --warn-soft:#33290f; }
+  }
+  *{box-sizing:border-box}
+  body{margin:0;font:15px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;background:var(--bg);color:var(--ink)}
+  header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+  .wrap{max-width:980px;margin:0 auto;padding:0 16px}
+  .top{display:flex;align-items:baseline;gap:12px;padding:14px 0 6px;flex-wrap:wrap}
+  h1{font-size:20px;margin:0;letter-spacing:-.01em}
+  h1 span{color:var(--accent)}
+  .meta{color:var(--muted);font-size:13px}
+  .meta a{color:inherit}
+  .tabs{display:flex;gap:4px;padding:6px 0 10px}
+  .tab{border:1px solid var(--line);background:var(--card);color:var(--ink);padding:7px 14px;border-radius:999px;cursor:pointer;font:inherit;font-size:14px}
+  .tab[aria-selected=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+  .chips{display:flex;gap:6px;flex-wrap:wrap;padding:14px 0 4px}
+  .chip{border:1px solid var(--line);background:transparent;color:var(--ink);padding:4px 11px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+  .chip.on{background:var(--accent-soft);border-color:var(--accent);color:var(--accent)}
+  .chip b{font-weight:600;margin-left:4px}
+  .banner{margin:14px 0 0;padding:10px 14px;border-radius:10px;background:var(--warn-soft);color:var(--warn);font-size:14px}
+  .group{margin:22px 0 8px;font-size:13px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.06em}
+  .grid{display:grid;gap:10px}
+  .lot{display:grid;grid-template-columns:88px 1fr auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:10px;text-decoration:none;color:inherit}
+  .lot:hover{border-color:var(--muted)}
+  .lot img{width:88px;height:88px;object-fit:cover;border-radius:8px;background:var(--line)}
+  .ph{width:88px;height:88px;border-radius:8px;background:var(--line)}
+  .t{font-weight:600;line-height:1.3}
+  .s{color:var(--muted);font-size:13px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:52ch}
+  .tags{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+  .tag{font-size:11.5px;padding:2px 8px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+  .tag.w{background:var(--accent-soft);border-color:transparent;color:var(--accent)}
+  .tag.over{background:var(--warn-soft);border-color:transparent;color:var(--warn)}
+  .tag.new{background:var(--ok-soft);border-color:transparent;color:var(--ok)}
+  .right{text-align:right;min-width:104px}
+  .price{font-size:18px;font-weight:700;font-variant-numeric:tabular-nums}
+  .bids{color:var(--muted);font-size:12.5px}
+  .cd{font-size:12.5px;margin-top:6px;font-variant-numeric:tabular-nums}
+  .cd.soon{color:var(--accent);font-weight:600}
+  .search{width:100%;margin:14px 0 4px;padding:11px 14px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--ink);font:inherit;font-size:16px}
+  .empty{color:var(--muted);padding:36px 0;text-align:center}
+  .count{color:var(--muted);font-size:13px;margin:6px 0 0}
+  footer{color:var(--muted);font-size:12.5px;padding:30px 0 40px}
+  @media (max-width:560px){
+    .lot{grid-template-columns:64px 1fr;gap:10px}
+    .lot img,.ph{width:64px;height:64px}
+    .right{grid-column:2;text-align:left;display:flex;gap:12px;align-items:baseline;flex-wrap:wrap;min-width:0}
+    .cd{margin-top:0}
+    .s{max-width:none;white-space:normal}
+  }
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <div class="top">
+      <h1>Rosehill <span>Watch</span></h1>
+      <div class="meta" id="meta">Loading...</div>
+    </div>
+    <div class="tabs" role="tablist">
+      <button class="tab" role="tab" aria-selected="true" data-view="matches">My matches</button>
+      <button class="tab" role="tab" aria-selected="false" data-view="search">Search all lots</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <div id="banner"></div>
+  <section id="v-matches">
+    <div class="chips" id="chips"></div>
+    <div id="list"></div>
+  </section>
+  <section id="v-search" hidden>
+    <input class="search" id="q" type="search" placeholder="Search every open lot, e.g. dyson, air fryer, dewalt drill" autocomplete="off">
+    <div class="count" id="qcount"></div>
+    <div id="results" class="grid" style="margin-top:12px"></div>
+  </section>
+  <footer id="foot"></footer>
+</main>
+
+<script>
+const $ = s => document.querySelector(s);
+const money = p => p == null ? "n/a" : "$" + Number(p).toLocaleString("en-CA", {minimumFractionDigits: 2, maximumFractionDigits: 2});
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const place = t => /burlington/i.test(t) ? "Burlington" : /fort\s*erie/i.test(t) ? "Fort Erie" : (t.match(/#\s?\d+/) || [""])[0];
+let data = null, lots = null, activeWatch = null;
+
+function countdown(iso){
+  if (!iso) return {txt: "Closing time unknown", soon: false};
+  const ms = new Date(iso) - Date.now();
+  const when = new Date(iso).toLocaleString("en-CA", {weekday: "short", hour: "numeric", minute: "2-digit", timeZone: "America/Toronto"});
+  if (ms <= 0) return {txt: "Closing now / closed", soon: true};
+  const h = Math.floor(ms / 36e5), m = Math.floor(ms % 36e5 / 6e4), d = Math.floor(h / 24);
+  const left = d >= 1 ? `${d}d ${h % 24}h` : h >= 1 ? `${h}h ${m}m` : `${m}m`;
+  return {txt: `${left} left · ${when}`, soon: ms < 6 * 36e5};
+}
+
+function card(l, extraTags = ""){
+  const cd = countdown(l.closes_at);
+  return `<a class="lot" href="${esc(l.url)}" target="_blank" rel="noopener">
+    <img src="${esc(l.img)}" alt="" loading="lazy" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'ph'}))">
+    <div>
+      <div class="t">${l.lot_no ? "Lot " + esc(l.lot_no) + " · " : ""}${esc(l.title)}</div>
+      ${l.subtitle ? `<div class="s">${esc(l.subtitle)}</div>` : ""}
+      <div class="tags">${extraTags}<span class="tag">${esc(place(l.auction_title))}</span></div>
+    </div>
+    <div class="right">
+      <div class="price">${money(l.price)}</div>
+      <div class="bids">${l.bids} bid${l.bids == 1 ? "" : "s"}</div>
+      <div class="cd ${cd.soon ? "soon" : ""}">${cd.txt}</div>
+    </div></a>`;
+}
+
+function renderMatches(){
+  const ms = data.matches.filter(m => !activeWatch || m.watch.includes(activeWatch));
+  const counts = {};
+  data.matches.forEach(m => m.watch.forEach(w => counts[w] = (counts[w] || 0) + 1));
+  $("#chips").innerHTML = [`<button class="chip ${!activeWatch ? "on" : ""}" data-w="">All<b>${data.matches.length}</b></button>`]
+    .concat(data.watch_names.map(w => `<button class="chip ${activeWatch === w ? "on" : ""}" data-w="${esc(w)}">${esc(w)}<b>${counts[w] || 0}</b></button>`)).join("");
+  document.querySelectorAll(".chip").forEach(b => b.onclick = () => { activeWatch = b.dataset.w || null; renderMatches(); });
+
+  if (!ms.length){ $("#list").innerHTML = `<div class="empty">No open lots match ${activeWatch ? "this watch" : "your watchlist"} right now.</div>`; return; }
+  const dayAgo = Date.now() - 864e5;
+  const groups = {};
+  ms.forEach(m => {
+    const k = m.closes_at ? new Date(m.closes_at).toLocaleDateString("en-CA", {weekday: "long", month: "short", day: "numeric", timeZone: "America/Toronto"}) : "Unknown";
+    (groups[k] = groups[k] || []).push(m);
+  });
+  $("#list").innerHTML = Object.entries(groups).map(([day, arr]) =>
+    `<div class="group">Closing ${esc(day)}</div><div class="grid">` +
+    arr.map(m => card(m,
+      m.watch.map(w => `<span class="tag w">${esc(w)}</span>`).join("") +
+      (m.over_budget ? `<span class="tag over">Over budget</span>` : "") +
+      (m.first_seen && new Date(m.first_seen) > dayAgo ? `<span class="tag new">New</span>` : "")
+    )).join("") + `</div>`).join("");
+}
+
+function renderSearch(){
+  const q = $("#q").value.trim().toLowerCase();
+  if (!lots){ $("#results").innerHTML = `<div class="empty">Lot index not available yet.</div>`; return; }
+  const words = q.split(/\s+/).filter(Boolean);
+  const hits = !words.length ? [] : lots.filter(l => { const t = (l.title + " " + l.subtitle).toLowerCase(); return words.every(w => t.includes(w)); });
+  $("#qcount").textContent = words.length ? `${hits.length} of ${lots.length} open lots` : `${lots.length} open lots indexed. Type to search.`;
+  $("#results").innerHTML = hits.slice(0, 150).map(l => card(l)).join("") +
+    (hits.length > 150 ? `<div class="empty">Showing first 150. Narrow your search.</div>` : "");
+}
+
+document.querySelectorAll(".tab").forEach(t => t.onclick = () => {
+  document.querySelectorAll(".tab").forEach(x => x.setAttribute("aria-selected", x === t));
+  $("#v-matches").hidden = t.dataset.view !== "matches";
+  $("#v-search").hidden = t.dataset.view !== "search";
+  if (t.dataset.view === "search"){ renderSearch(); $("#q").focus(); }
+});
+$("#q").addEventListener("input", renderSearch);
+
+(async () => {
+  try {
+    data = await (await fetch("matches.json", {cache: "no-store"})).json();
+  } catch (e) {
+    $("#meta").textContent = "No data yet. The first scheduled run hasn't finished.";
+    return;
+  }
+  const upd = new Date(data.generated_at);
+  const mins = Math.round((Date.now() - upd) / 6e4);
+  const open = data.auctions.filter(a => a.status === "open");
+  $("#meta").innerHTML = `Updated ${mins < 90 ? mins + " min ago" : upd.toLocaleString("en-CA")} · ${open.length} open auction${open.length == 1 ? "" : "s"}, ${open.reduce((s, a) => s + a.lots_scanned, 0).toLocaleString()} lots scanned`;
+  if (data.errors && data.errors.length)
+    $("#banner").innerHTML = `<div class="banner">Last check had a problem: ${esc(data.errors[0])}${data.stale_since ? " Showing data from the last successful run." : ""}</div>`;
+  const edit = data.repo ? `<a href="https://github.com/${esc(data.repo)}/edit/main/watchlist.yml">Edit watchlist</a> · <a href="https://github.com/${esc(data.repo)}/actions">Run history</a> · ` : "";
+  $("#foot").innerHTML = `${edit}Auctions: ${data.auctions.map(a => `<a href="${esc(a.url)}" target="_blank" rel="noopener">${esc(a.title)}</a> (${a.status})`).join(", ")}`;
+  renderMatches();
+  setInterval(() => { renderMatches(); if (!$("#v-search").hidden) renderSearch(); }, 60000);
+  try {
+    const raw = await (await fetch("lots.json", {cache: "no-store"})).json();
+    lots = raw.lots.map(([lot_id, lot_no, title, subtitle, price, bids, closes_at, auction_title, url, img]) =>
+      ({lot_id, lot_no, title, subtitle, price, bids, closes_at, auction_title, url, img}));
+  } catch (e) { lots = null; }
+})();
+</script>
+</body>
+</html>
