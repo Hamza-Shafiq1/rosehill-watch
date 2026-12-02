@@ -1,0 +1,4 @@
+docs/lots.json
+docs/matches.json
+__pycache__/
+.venv/
