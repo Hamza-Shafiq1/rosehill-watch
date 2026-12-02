@@ -1,0 +1,42 @@
+# Rosehill Watchlist
+# Edit this file to change what you're tracking. Changes take effect on the next hourly run.
+#
+# How matching works
+#   keywords: the lot matches if ANY phrase matches.
+#             A phrase matches when ALL its words appear in the lot title/subtitle
+#             (case-insensitive, word starts, so "mixer" also matches "mixers").
+#   exclude:  skip the lot if ANY of these words/phrases appear.
+#   max_bid:  optional. Lots whose current bid is above this still show on the dashboard
+#             (tagged "over budget") but you won't get push alerts for them.
+#   location: optional. Only match auctions whose title contains this text
+#             (e.g. "Burlington" or "Fort Erie").
+
+settings:
+  # Send a "closing soon" reminder this many hours before a matched lot starts closing.
+  closing_reminder_hours: 4
+  # Push an alert the first time a new matching lot is spotted.
+  notify_new_matches: true
+  # If more than this many new matches show up in one run, send one summary push instead of many.
+  max_individual_alerts: 5
+
+watch:
+  - name: Dyson
+    keywords: [dyson]
+    exclude: [filter, battery, "replacement part"]
+    max_bid: 150
+
+  - name: Stand mixer
+    keywords: ["kitchenaid mixer", "stand mixer"]
+    exclude: [attachment, bowl only]
+
+  - name: Espresso / coffee
+    keywords: [espresso, breville, "coffee grinder"]
+    max_bid: 120
+
+  - name: Power tools
+    keywords: [dewalt, milwaukee, makita]
+    exclude: [bit set, blade only]
+
+  - name: Big-ticket appliances (Burlington only)
+    keywords: [refrigerator, fridge, dishwasher, washer, dryer]
+    location: Burlington
