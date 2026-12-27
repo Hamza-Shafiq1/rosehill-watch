@@ -1,4 +1,475 @@
 {
+ "initialized": true,
  "last_error_alert": "2026-12-27T00:42:49.914031+00:00",
- "last_run_date": "2026-12-27"
+ "last_run_date": "2026-12-27",
+ "lots": {
+  "351729302": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "352043023": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Dyson"
+   ]
+  },
+  "352296357": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "352330157": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "352402926": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "352657069": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "352667520": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "352890175": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "352942131": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "353614536": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "353633025": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "353722727": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "353789080": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "353813244": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "353868874": {
+   "alerted_new": false,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "353976079": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "353987924": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354228865": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354261978": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354350737": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354383963": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354427222": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354431103": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354473756": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354492849": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "354552605": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354555895": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Stand mixer"
+   ]
+  },
+  "354557904": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354585293": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354591541": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Stand mixer"
+   ]
+  },
+  "354598840": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354616252": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354632379": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354709549": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Power tools"
+   ]
+  },
+  "354724386": {
+   "alerted_new": false,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354734837": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354821841": {
+   "alerted_new": false,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354837004": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354844024": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "354844111": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "354925785": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "355075743": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "355151756": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355230953": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355318667": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355333405": {
+   "alerted_new": false,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355341485": {
+   "alerted_new": false,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355433410": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355528161": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  },
+  "355648681": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355689350": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Espresso / coffee"
+   ]
+  },
+  "355695660": {
+   "alerted_new": true,
+   "first_seen": "2026-12-27T07:09:45.766707+00:00",
+   "last_seen": "2026-12-27",
+   "reminded": false,
+   "watch": [
+    "Big-ticket appliances (Burlington only)"
+   ]
+  }
+ }
 }
